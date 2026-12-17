@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>원더스피크 OPIc 주제 배정 (선생님용)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="bank.js"></script>
+<style>
+:root{
+  --blue:#0c70f2; --blue-d:#0957bd; --blue-l:#e8f1fe; --orange:#ffae6a; --orange-l:#fff3e8;
+  --ink:#16202e; --sub:#5b6676; --line:#e3e8ef; --bg:#f5f7fb; --card:#fff; --red:#e5484d; --green:#1f9d63;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px}
+.wrap{max-width:920px;margin:0 auto;padding:24px 18px 120px}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.top .in{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:800;letter-spacing:-.3px;font-size:17px}
+.logo b{color:var(--blue)} .logo span{color:var(--orange);font-weight:800}
+.top .spacer{flex:1}
+.top a{font-size:13px;color:var(--sub);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:18px}
+h1{font-size:26px;letter-spacing:-.6px;margin:0 0 6px}
+h2{font-size:20px;letter-spacing:-.4px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+h3{font-size:14.5px;margin:18px 0 8px;color:var(--sub)}
+p.lead{color:var(--sub);margin:0 0 16px;line-height:1.6}
+.muted{color:var(--sub);font-size:13.5px;line-height:1.6}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800}
+.chk{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;user-select:none;cursor:pointer;transition:.12s;display:inline-flex;align-items:center;gap:5px}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.chip.dim{opacity:.45}
+.chip i{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:6px;background:var(--orange-l);color:#a2541a}
+.chip.on i{background:rgba(255,255,255,.22);color:#fff}
+.preset{border:1px dashed #b9cbe6;background:var(--blue-l);color:#0b3e86;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600}
+.preset:hover{background:#d9e8fd}
+.search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;outline:none;margin-bottom:4px}
+.search:focus,.inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
+.inp{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
+textarea.inp{min-height:70px;resize:vertical;line-height:1.55}
+label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:none;background:#fff;padding:9px 14px;font-size:13.5px;color:var(--sub);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--blue);color:#fff;font-weight:700}
+.btn{border:none;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px;background:var(--blue);color:#fff;transition:.15s}
+.btn:hover{background:var(--blue-d)}
+.btn:disabled{background:#b8c4d4;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--bg)}
+.btn.orange{background:var(--orange);color:#3b2410}
+.btn.orange:hover{background:#ff9d4d}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 18px;background:linear-gradient(transparent,var(--bg) 30%)}
+.bar .in{max-width:920px;margin:0 auto;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar b{color:var(--orange)}
+.bar .spacer{flex:1}
+.bar .msg{font-size:13px;color:#c9d3e0}
+.notice{background:var(--orange-l);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.6;color:#6b3d14;margin-top:12px}
+.notice.blue{background:var(--blue-l);color:#0b3e86}
+.linkbox{display:flex;gap:8px;margin:10px 0}
+.linkbox input{flex:1;font-size:13px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--sub)}
+.qlist{margin:6px 0 0;padding:0;list-style:none;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.qlist li{padding:10px 14px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.55}
+.qlist li:last-child{border-bottom:none}
+.badge{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--blue-l);color:var(--blue);margin-right:4px}
+.badge.o{background:var(--orange-l);color:#a2541a}
+.saved{display:flex;flex-direction:column;gap:8px}
+.saved .it{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.saved .it .t{flex:1;font-size:14px;line-height:1.45}
+.saved .it .t small{display:block;color:var(--sub);font-size:12.5px}
+.modal-bg{position:fixed;inset:0;background:rgba(10,20,35,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal{background:#fff;border-radius:18px;padding:24px;max-width:660px;width:100%;max-height:90vh;overflow:auto}
+.modal h2{margin-bottom:4px}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:30;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo"><b>원더스피크</b> <span>OPIc</span> 주제 배정 <span style="color:var(--sub);font-weight:600;font-size:13px">· 선생님용</span></div>
+  <div class="spacer"></div>
+  <a href="teacher.html">제출 답변 보기 →</a>
+</div></header>
+
+<main class="wrap">
+  <section class="card">
+    <h1>학생에게 연습 주제 배정하기</h1>
+    <p class="lead" style="margin:0">주제와 질문 유형을 고르면 <b>배정 링크</b>가 만들어져요. 링크를 카톡으로 보내면 학생은 그 주제의 기출 유형 질문만 연습하고, 답변은 모의고사와 똑같이 <b>제출 답변 보기</b>(teacher.html)로 들어와요.</p>
+  </section>
+
+  <section class="card" id="savedCard">
+    <h2>⭐ 자주 쓰는 배정</h2>
+    <p class="muted" style="margin:0 0 10px">링크를 만들 때 저장해 두면 다음에 한 번에 불러올 수 있어요. (이 컴퓨터의 브라우저에만 저장돼요)</p>
+    <div class="saved" id="saved"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">1</span> 주제 고르기</h2>
+    <p class="muted" style="margin:0 0 12px"><i style="font-style:normal;font-size:11px;font-weight:700;padding:1px 5px;border-radius:6px;background:var(--orange-l);color:#a2541a">RP</i> 표시가 있는 주제는 롤플레이 문제도 나올 수 있어요.</p>
+    <input class="search" id="q" placeholder="주제 검색 (예: 카페, 여행, 재활용)">
+    <div id="topics"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span> 질문 유형 고르기</h2>
+    <div class="chk" style="margin:10px 0 4px">
+      <button class="preset" data-pre="d,r,p">기본 콤보 (묘사·루틴·경험)</button>
+      <button class="preset" data-pre="d,p,c,i">IH~AL 콤보 (묘사·경험·비교·이슈)</button>
+      <button class="preset" data-pre="a,b,rc">롤플레이 세트 (질문·문제 해결·관련 경험)</button>
+      <button class="preset" data-pre="ask">저레벨 롤플레이 (질문하기)</button>
+    </div>
+    <h3>유형</h3>
+    <div class="chk" id="types"></div>
+    <div class="grid2" style="margin-top:6px">
+      <div><label class="f">유형마다 몇 문항씩</label><div class="seg" id="segK"></div></div>
+      <div><label class="f">문항 순서</label><div class="seg" id="segO"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span> 학생 · 연습 설정</h2>
+    <div class="grid2">
+      <div><label class="f">학생 이름 <span class="muted">(선택 · 입력하면 학생 화면에 미리 채워져요)</span></label><input class="inp" id="nm" placeholder="홍길동"></div>
+      <div><label class="f">자가평가 단계 <span class="muted">(AI 분석 기준)</span></label><select class="inp" id="lv">
+        <option value="0">학생이 직접 고르기</option>
+        <option value="1">1단계로 고정</option><option value="2">2단계로 고정</option><option value="3">3단계로 고정</option>
+        <option value="4">4단계로 고정</option><option value="5">5단계로 고정</option><option value="6">6단계로 고정</option>
+      </select></div>
+    </div>
+    <label class="f">학생에게 남길 메모 <span class="muted">(선택)</span></label>
+    <textarea class="inp" id="memo" placeholder="예) 이번 주는 과거 경험 질문에서 과거 시제를 끝까지 유지하는 연습! 답변은 1분 30초 이상 말해 보세요."></textarea>
+    <div class="grid2" style="margin-top:4px">
+      <div><label class="f">연습 후 학생이 보는 결과</label><div class="seg" id="segV"></div></div>
+      <div><label class="f">질문 다시 듣기</label><div class="seg" id="segR"></div></div>
+    </div>
+    <label class="f">질문 글자</label><div class="seg" id="segH"></div>
+    <p class="muted" style="margin:6px 0 0">실전처럼 소리만 듣게 할지, 안 들릴 때 글자로 확인할 수 있게 할지 정해요. (글자는 질문을 다 들은 뒤에만 볼 수 있어요)</p>
+  </section>
+</main>
+
+<div class="bar"><div class="in">
+  <span>주제 <b id="cT">0</b>개 · 유형 <b id="cY">0</b>개 → 문항 <b id="cN">0</b>개</span>
+  <span class="msg" id="msg"></span>
+  <span class="spacer"></span>
+  <button class="btn ghost sm" id="preview" disabled>문항 미리보기</button>
+  <button class="btn orange sm" id="make" disabled>배정 링크 만들기 →</button>
+</div></div>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = t => { const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),1800); };
+
+/* 주제 묶음 — 모의고사 설문과 같은 분류 */
+const GROUPS = [
+  {title:"집 · 동네 · 직장 · 학교", items:["home","neighborhood","work","school"]},
+  {title:"여가 활동", items:["movies","club","performance","concert","museum","park","camping","beach","sportswatch","homeimprove","bar","cafe","game","billiards","chess","sns","texting","testprep","news","tv","reality","shopping","drive","spa","jobhunt","volunteer"]},
+  {title:"취미 · 관심사", items:["readkids","music","instrument","singing","dancing","writing","drawing","cooking","pets","reading","stocks","newspaper","travelblog","photo"]},
+  {title:"운동", items:["basketball","baseball","soccer","football","rugby","icehockey","hockey","cricket","golf","volleyball","tennis","badminton","pingpong","swimming","cycling","motorcycle","scuba","ski","waterski","iceskate","inline","horse","jogging","walking","martial","yoga","hiking","fishing","boating","gym","gymnastics"]},
+  {title:"휴가 · 출장", items:["biztrip_dom","biztrip_int","staycation","domestic","overseas"]},
+  {title:"돌발 주제", items:Object.keys(TOPICS).filter(k=>TOPICS[k].u)}
+];
+
+const ST = {t:[], y:["d","r","p"], k:1, o:"topic", l:0, v:"grade_only", r:1, h:false};
+
+function renderTopics(){
+  const q = $("#q").value.trim();
+  $("#topics").innerHTML = GROUPS.map(g=>{
+    const items = g.items.filter(id=>TOPICS[id] && (!q || TOPICS[id].kr.includes(q) || id.includes(q.toLowerCase())));
+    if(!items.length) return "";
+    return `<h3>${g.title}</h3><div class="chk">${items.map(id=>`<span class="chip ${ST.t.includes(id)?"on":""}" data-t="${id}">${esc(TOPICS[id].kr)}${hasRP(id)?"<i>RP</i>":""}</span>`).join("")}</div>`;
+  }).join("") || `<p class="muted">검색 결과가 없어요.</p>`;
+  document.querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>{
+    const id = el.dataset.t, i = ST.t.indexOf(id);
+    i<0 ? ST.t.push(id) : ST.t.splice(i,1);
+    el.classList.toggle("on"); update();
+  });
+}
+function renderTypes(){
+  $("#types").innerHTML = PTYPES.map(([y,kr])=>`<span class="chip ${ST.y.includes(y)?"on":""}" data-y="${y}">${kr}</span>`).join("");
+  document.querySelectorAll("[data-y]").forEach(el=>el.onclick=()=>{
+    const y = el.dataset.y, i = ST.y.indexOf(y);
+    i<0 ? ST.y.push(y) : ST.y.splice(i,1);
+    // 표시 순서를 유형 목록 순서로 유지
+    ST.y.sort((a,b)=>PTYPES.findIndex(p=>p[0]===a)-PTYPES.findIndex(p=>p[0]===b));
+    el.classList.toggle("on"); update();
+  });
+}
+function seg(id, key, opts){
+  const box = $("#"+id);
+  box.innerHTML = opts.map(([v,t])=>`<button data-v="${v}" class="${String(ST[key])===String(v)?"on":""}">${t}</button>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const raw = b.dataset.v;
+    ST[key] = raw==="true" ? true : raw==="false" ? false : isNaN(+raw) ? raw : +raw;
+    box.querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b)); update();
+  });
+}
+function renderSegs(){
+  seg("segK","k",[[1,"1문항"],[2,"2문항"],[3,"3문항"]]);
+  seg("segO","o",[["topic","주제별로 차례대로"],["mix","모두 섞기"]]);
+  seg("segV","v",[["grade_only","예상 등급만 (상세는 카톡)"],["full","녹음·AI 피드백 전부"]]);
+  seg("segR","r",[[1,"1회 (실전처럼)"],[9,"무제한"]]);
+  seg("segH","h",[[false,"숨기기 (실전처럼)"],[true,"버튼 눌러 보기 허용"]]);
+}
+document.querySelectorAll("[data-pre]").forEach(b=>b.onclick=()=>{ ST.y = b.dataset.pre.split(","); renderTypes(); update(); });
+$("#q").oninput = renderTopics;
+
+function current(){
+  const o = {t:[...ST.t], y:[...ST.y], k:ST.k, o:ST.o, l:+$("#lv").value, v:ST.v, r:ST.r, h:ST.h};
+  const n = $("#nm").value.trim(), m = $("#memo").value.trim();
+  if(n) o.n = n; if(m) o.m = m;
+  return o;
+}
+function update(){
+  const A = current(), n = (A.t.length && A.y.length) ? countAssigned(A) : 0;
+  $("#cT").textContent = A.t.length; $("#cY").textContent = A.y.length; $("#cN").textContent = n;
+  let msg = "";
+  if(!A.t.length) msg = "주제를 1개 이상 골라 주세요";
+  else if(!A.y.length) msg = "질문 유형을 1개 이상 골라 주세요";
+  else if(!n) msg = "고른 주제에는 이 유형 문제가 없어요";
+  else if(A.y.some(isRP) && A.t.some(id=>!hasRP(id))) msg = "RP 없는 주제는 롤플레이 문항이 빠져요";
+  else if(n>20) msg = "문항이 많아요 · 15개 안팎을 권장해요";
+  $("#msg").textContent = msg;
+  $("#make").disabled = $("#preview").disabled = !n;
+}
+
+function linkOf(A){ return new URL("practice.html", location.href).href.split("?")[0] + "?a=" + encodeAssign(A); }
+function summary(A){ return A.t.map(id=>TOPICS[id].kr).join(", "); }
+function kakaoText(A, url){
+  return `${A.n ? A.n+"님, " : ""}이번 오픽 연습 주제예요 📌\n주제: ${summary(A)}\n유형: ${A.y.map(y=>TYPE_KR[y]).join(" · ")} (총 ${countAssigned(A)}문항)\n${A.m ? "\n"+A.m+"\n" : ""}\nPC나 노트북 크롬(Chrome)에서 아래 링크를 열어 연습해 주세요. 답변은 자동으로 선생님께 전달돼요!\n${url}`;
+}
+async function copy(text, okMsg){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){ const t=document.createElement("textarea"); t.value=text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  toast(okMsg);
+}
+function openModal(html){ $("#modal").innerHTML = html; $("#modalBg").style.display="flex"; }
+function closeModal(){ $("#modalBg").style.display="none"; }
+$("#modalBg").onclick = e => { if(e.target.id==="modalBg") closeModal(); };
+
+function qListHTML(A){
+  const qs = buildAssigned(A);
+  return `<ul class="qlist">${qs.map((q,i)=>`<li><b>Q${i+1}</b> <span class="badge o">${esc(q.kr)}</span><span class="badge">${TYPE_KR[q.type]}</span><br>${esc(q.text)}</li>`).join("")}</ul>`;
+}
+$("#preview").onclick = () => {
+  const A = current();
+  openModal(`<h2>문항 미리보기</h2>
+    <p class="muted">학생이 들어올 때마다 같은 주제·유형 안에서 <b>질문이 무작위로 바뀌어요.</b> 아래는 한 번 뽑아 본 예시예요.</p>
+    <div id="ql">${qListHTML(A)}</div>
+    <div class="actions"><button class="btn ghost" id="reroll">🎲 다시 뽑아 보기</button><button class="btn" onclick="closeModal()">닫기</button></div>`);
+  $("#reroll").onclick = () => $("#ql").innerHTML = qListHTML(A);
+};
+$("#make").onclick = () => {
+  const A = current(), url = linkOf(A);
+  openModal(`<h2>✅ 배정 링크가 만들어졌어요</h2>
+    <p class="muted" style="margin:0">${A.n?`<b>${esc(A.n)}</b> · `:""}${esc(summary(A))} · ${countAssigned(A)}문항</p>
+    <div class="linkbox"><input readonly value="${esc(url)}" onclick="this.select()"><button class="btn sm" id="cpLink">링크 복사</button></div>
+    <div class="actions" style="justify-content:flex-start;margin-top:4px">
+      <button class="btn orange" id="cpKakao">💬 카톡 메시지로 복사</button>
+      <a class="btn ghost" href="${esc(url)}" target="_blank" style="text-decoration:none">학생 화면 열어 보기 ↗</a>
+    </div>
+    <div class="notice blue">카톡 메시지에는 주제·유형·메모와 링크가 함께 들어가요. 학생 채팅방에 그대로 붙여 넣으면 돼요.</div>
+    <label class="f">자주 쓰는 배정으로 저장 <span class="muted">(선택)</span></label>
+    <div class="linkbox" style="margin-top:0"><input id="svName" placeholder="예) 카페·쇼핑 롤플레이 세트" value="${esc(summary(A))}" style="background:#fff;color:var(--ink)"><button class="btn ghost sm" id="sv">⭐ 저장</button></div>
+    <div class="actions"><button class="btn" onclick="closeModal()">닫기</button></div>`);
+  $("#cpLink").onclick = () => copy(url, "링크를 복사했어요");
+  $("#cpKakao").onclick = () => copy(kakaoText(A, url), "카톡 메시지를 복사했어요");
+  $("#sv").onclick = () => {
+    const name = $("#svName").value.trim() || summary(A);
+    const list = loadSaved(); const {n, ...rest} = A;   // 학생 이름은 빼고 저장
+    list.unshift({name, a:rest, at:Date.now()}); saveSaved(list.slice(0,30)); renderSaved();
+    $("#sv").textContent = "✓ 저장됨"; $("#sv").disabled = true;
+  };
+};
+
+/* 자주 쓰는 배정 (localStorage) */
+const KEY = "ws_opic_assign_presets";
+function loadSaved(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
+function saveSaved(l){ try{ localStorage.setItem(KEY, JSON.stringify(l)); }catch(e){} }
+function renderSaved(){
+  const l = loadSaved();
+  $("#savedCard").classList.toggle("hidden", !l.length);
+  $("#saved").innerHTML = l.map((s,i)=>`<div class="it"><div class="t"><b>${esc(s.name)}</b><small>${esc(s.a.t.map(id=>TOPICS[id]?.kr).filter(Boolean).join(", "))} · ${esc(s.a.y.map(y=>TYPE_KR[y]).join("·"))}</small></div>
+    <button class="btn ghost sm" data-load="${i}">불러오기</button><button class="btn ghost sm" data-del="${i}" title="삭제">✕</button></div>`).join("");
+  document.querySelectorAll("[data-load]").forEach(b=>b.onclick=()=>{
+    const a = l[+b.dataset.load].a;
+    Object.assign(ST, {t:[...a.t], y:[...a.y], k:a.k||1, o:a.o||"topic", v:a.v||"grade_only", r:a.r||1, h:!!a.h});
+    $("#lv").value = a.l||0; $("#memo").value = a.m||""; $("#nm").value = "";
+    renderTopics(); renderTypes(); renderSegs(); update();
+    toast("불러왔어요 · 학생 이름만 넣고 링크를 만드세요"); $("#nm").focus();
+  });
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    if(!confirm("이 배정을 목록에서 지울까요?")) return;
+    l.splice(+b.dataset.del,1); saveSaved(l); renderSaved();
+  });
+}
+
+["#nm","#memo"].forEach(s=>$(s).oninput = update); $("#lv").onchange = update;
+renderSaved(); renderTopics(); renderTypes(); renderSegs(); update();
+</script>
+</body>
+</html>

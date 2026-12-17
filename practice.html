@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원더스피크 OPIc 주제별 연습</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="bank.js"></script>
+<style>
+:root{
+  --blue:#0c70f2; --blue-d:#0957bd; --blue-l:#e8f1fe; --orange:#ffae6a; --orange-l:#fff3e8;
+  --ink:#16202e; --sub:#5b6676; --line:#e3e8ef; --bg:#f5f7fb; --card:#fff; --red:#e5484d; --green:#1f9d63;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px}
+.wrap{max-width:880px;margin:0 auto;padding:24px 18px 80px}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.top .in{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:800;letter-spacing:-.3px;font-size:17px}
+.logo b{color:var(--blue)} .logo span{color:var(--orange);font-weight:800}
+.top .spacer{flex:1}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;background:var(--blue-l);color:var(--blue);padding:6px 12px;border-radius:999px;font-size:14px;display:none}
+.timer.warn{background:#fdecec;color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:18px}
+h1{font-size:28px;letter-spacing:-.6px;margin:0 0 8px}
+h2{font-size:21px;letter-spacing:-.4px;margin:0 0 6px}
+h3{font-size:16px;margin:18px 0 8px}
+p.lead{color:var(--sub);margin:0 0 20px;line-height:1.6}
+.muted{color:var(--sub);font-size:14px;line-height:1.6}
+.hero{background:linear-gradient(135deg,var(--blue) 0%,#3b8cf7 60%,#5aa0ff 100%);color:#fff;border:none;position:relative;overflow:hidden}
+.hero h1{font-size:32px}
+.hero p{color:#e6f0ff;line-height:1.65;margin:0}
+.hero .blob{position:absolute;right:-50px;top:-60px;width:220px;height:220px;border-radius:50%;background:#fff;opacity:.12}
+.hero .blob2{position:absolute;right:90px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:#fff;opacity:.15}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;position:relative}
+.steps div{background:rgba(255,255,255,.14);border-radius:12px;padding:12px;font-size:13px;line-height:1.45}
+.steps b{display:block;font-size:12px;opacity:.8;margin-bottom:3px}
+label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.inp{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
+.inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:200px}
+.btn{border:none;border-radius:12px;padding:13px 22px;font-weight:700;font-size:15px;background:var(--blue);color:#fff;transition:.15s}
+.btn:hover{background:var(--blue-d)}
+.btn:disabled{background:#b8c4d4;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--bg)}
+.btn.orange{background:var(--orange);color:#3b2410}
+.btn.orange:hover{background:#ff9d4d}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-size:14px;user-select:none;cursor:pointer;transition:.12s}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.survey-part{border-top:1px dashed var(--line);padding-top:6px;margin-top:14px}
+.survey-part:first-of-type{border-top:none}
+.survey-part.sub{border-top:none;margin:-4px 0 0 18px;padding-left:14px;border-left:3px solid var(--blue-l)}
+.survey-part.sub h3{font-size:14.5px;color:var(--sub)}
+.counter{position:sticky;bottom:12px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-top:20px;font-size:14px}
+.counter b{color:var(--orange)}
+.counter .spacer{flex:1}
+.levels{display:grid;gap:10px}
+.lv{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;background:#fff;transition:.12s}
+.lv:hover{border-color:var(--blue)}
+.lv.on{border-color:var(--blue);background:var(--blue-l)}
+.lv .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:800;color:var(--blue)}
+.lv.on .n{background:var(--blue);color:#fff}
+.lv .t{font-size:14px;line-height:1.6;color:var(--ink)}
+.mic-test{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--bg);border-radius:14px;padding:16px;margin-top:10px}
+.meter{flex:1;min-width:140px;height:10px;background:#dfe5ee;border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#7bd88f);transition:width .08s}
+.ok{color:var(--green);font-weight:700;font-size:14px}
+.err{color:var(--red);font-weight:600;font-size:14px}
+.notice{background:var(--orange-l);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;color:#6b3d14;margin-top:14px}
+.notice.blue{background:var(--blue-l);color:#0b3e86}
+
+/* exam */
+.progress{display:flex;gap:5px;margin:4px 0 18px}
+.progress i{flex:1;height:6px;border-radius:999px;background:#dfe5ee}
+.progress i.done{background:var(--blue)}
+.progress i.cur{background:var(--orange)}
+.exam{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:center}
+.avatar{background:linear-gradient(160deg,var(--blue-l),#fff);border-radius:18px;padding:18px;text-align:center;border:1px solid var(--line)}
+.avatar svg{width:100%;max-width:190px;height:auto}
+.avatar .nm{font-weight:700;margin-top:6px}
+.avatar .st{font-size:13px;color:var(--sub);margin-top:2px;min-height:18px}
+.speaking .mouth{animation:talk .25s infinite alternate}
+@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.2)}}
+.qbox .qn{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.qbox h2{font-size:24px}
+.big-play{width:92px;height:92px;border-radius:50%;border:none;background:var(--blue);color:#fff;display:grid;place-items:center;margin:18px 0;box-shadow:0 10px 24px rgba(12,112,242,.3)}
+.big-play:hover{background:var(--blue-d)}
+.big-play:disabled{background:#b8c4d4;box-shadow:none}
+.big-play svg{width:38px;height:38px}
+.rec-panel{background:#fff5f5;border:1px solid #f6cfd0;border-radius:14px;padding:16px;margin-top:14px;display:none}
+.rec-panel .top{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--red)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.rec-panel .el{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rec-panel .meter{margin-top:12px}
+.replay-bar{display:none;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.count{font-size:13px;color:var(--sub)}
+.qtext-peek{margin-top:12px;font-size:14px;color:var(--sub);display:none;background:var(--bg);padding:12px;border-radius:10px;line-height:1.6}
+
+/* results */
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.sum div{background:var(--bg);border-radius:12px;padding:12px}
+.sum b{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-bottom:3px}
+.sum span{font-weight:800;font-size:17px}
+.grade-card{background:linear-gradient(135deg,var(--ink),#2b3a52);color:#fff;border:none}
+.grade{font-size:54px;font-weight:900;letter-spacing:-1px;color:var(--orange);line-height:1}
+.grade-card ul{margin:6px 0 0;padding-left:18px;line-height:1.7;color:#dbe4f0;font-size:14px}
+.grade-card h3{color:#fff}
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ans{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;background:#fff}
+.ans .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--blue-l);color:var(--blue)}
+.badge.o{background:var(--orange-l);color:#a2541a}
+.ans .q{font-size:15px;line-height:1.6;margin:10px 0}
+.ans audio{width:100%;margin:6px 0}
+.ans textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px;line-height:1.6;resize:vertical}
+.ans .fb{background:var(--blue-l);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.65;display:none}
+.corr{margin:6px 0 0;padding:0;list-style:none}
+.corr li{margin:6px 0}
+.corr del{color:var(--red)} .corr ins{color:var(--green);text-decoration:none;font-weight:700}
+.fls{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.fl{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--bg);color:var(--sub)}
+.fl b{color:var(--ink);font-weight:700;margin-right:2px}
+.fl.good{background:#e6f6ee;color:#16774a}.fl.mid{background:#fff4e5;color:#9a5a12}.fl.bad{background:#fdecec;color:#b42328}
+.flu{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.flu>div{border-radius:14px;padding:14px;background:var(--bg)}
+.flu>div.good{background:#e6f6ee}.flu>div.mid{background:#fff4e5}.flu>div.bad{background:#fdecec}
+.flu small{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.flu strong{display:block;font-size:24px;margin:4px 0 2px;letter-spacing:-.5px}
+.flu em{font-style:normal;font-size:12.5px;font-weight:700}
+.flu .good em{color:#16774a}.flu .mid em{color:#9a5a12}.flu .bad em{color:#b42328}
+@media(max-width:720px){.flu{grid-template-columns:1fr 1fr}}
+.modal-bg{position:fixed;inset:0;background:rgba(10,20,35,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal{background:#fff;border-radius:18px;padding:24px;max-width:620px;width:100%;max-height:88vh;overflow:auto}
+.modal textarea{width:100%;height:260px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px}
+.bar{height:10px;background:var(--bg);border-radius:999px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.hidden{display:none!important}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:720px){
+  .exam{grid-template-columns:1fr}
+  .avatar{display:flex;align-items:center;gap:12px;text-align:left;padding:12px}
+  .avatar svg{width:70px}
+  .steps,.sum{grid-template-columns:1fr 1fr}
+  .fb-grid{grid-template-columns:1fr}
+  .card{padding:20px}
+  h1,.hero h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo"><b>원더스피크</b> <span>OPIc</span> 주제별 연습</div>
+  <div class="spacer"></div>
+  <div class="timer" id="timer"></div>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+
+<script>
+/* =========================================================
+   설정 — 설치 가이드(README.md)를 보고 채워 주세요
+   ========================================================= */
+const CONFIG = {
+  // Google Apps Script 웹 앱 URL. 비워 두면 AI 피드백은 "프롬프트 복사" 방식, 제출은 ZIP 다운로드 방식으로 동작합니다.
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycby46OHJQPPoWvWvcwVxbbXfjzdZ7yDFEPk5Z7__4_XBL0aXrrhFeST_hqrkYPo9ET8pkA/exec",
+  // Apps Script에 ACCESS_CODE를 설정했다면 true로 바꾸세요. 학생이 시작 화면에서 수강생 코드를 입력합니다.
+  ASK_CODE: true,
+  ACADEMY: "WonderSpeak",
+  // 시험이 끝난 뒤 학생에게 보여 줄 범위
+  //  "grade_only": AI 분석과 제출이 자동으로 진행되고, 학생은 예상 등급만 봐요. 상세 피드백은 선생님이 teacher.html에서 정리해 카톡으로 보내요.
+  //  "full": 학생이 녹음·받아쓰기·AI 피드백을 모두 직접 봐요. (SCRIPT_URL이 비어 있으면 자동으로 이 방식이 돼요)
+  // 배정 링크에 결과 공개 범위(v)가 있으면 그걸 따라요
+  STUDENT_VIEW: "grade_only"
+};
+// 선생님이 보낸 배정 링크 (?a=...)
+const A = decodeAssign(new URLSearchParams(location.search).get("a")||"");
+if(A && A.v) CONFIG.STUDENT_VIEW = A.v;
+
+
+const LEVELS = [
+  "단어 10개 이내로 말할 수 있다.",
+  "물건, 색깔, 요일, 음식, 옷, 숫자 같은 기본 단어는 말할 수 있다. 완전한 문장이나 간단한 질문은 아직 어렵다.",
+  "나 자신, 직장, 가까운 사람과 장소, 일상에 대한 기본 정보를 간단한 문장으로 말할 수 있다. 간단한 질문도 할 수 있다.",
+  "나 자신, 일상, 일·학교, 취미에 대해 간단한 대화를 할 수 있다. 익숙한 주제는 쉽게 문장을 만들고, 원하는 것을 질문할 수 있다.",
+  "친숙한 주제와 일·학교, 개인적·사회적 관심사에 대해 자신 있게 대화할 수 있다. 과거·현재·미래의 일을 말하고 필요하면 설명할 수 있으며, 예상치 못한 상황에도 대처할 수 있다.",
+  "개인적·사회적·전문적 주제에 대해 의견을 내며 토론할 수 있다. 다양하고 어려운 주제도 정확하고 자세하게 설명할 수 있다."
+];
+
+
+/* ========================================================= 상태 */
+const S = {
+  name:"", contact:"", code:"",
+  survey:{job:null,hasJob:null,jobYears:null,manager:null,student:null,classNow:null,classPast:null,living:null,picks:new Set()},
+  level:(A && A.l) || null,
+  questions:[], idx:0, answers:[],
+  startAt:0, endAt:0, finished:false, feedback:null
+};
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => { s=Math.max(0,Math.round(s)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+const scrollTop = () => window.scrollTo({top:0,behavior:"smooth"});
+
+/* ========================================================= 음성(TTS) */
+let VOICE = null;
+function loadVoices(){
+  const vs = speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));
+  const pref = ["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","Ava","Allison","Natural"];
+  VOICE = null;
+  for(const p of pref){ const v = vs.find(v=>v.name.includes(p)); if(v){VOICE=v;break;} }
+  if(!VOICE) VOICE = vs.find(v=>/en-US/i.test(v.lang)) || vs[0] || null;
+  return vs;
+}
+if("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+let speakToken = 0;
+function speak(text, onStart){
+  return new Promise(resolve=>{
+    if(!("speechSynthesis" in window)){ resolve(); return; }
+    const my = ++speakToken;
+    speechSynthesis.cancel();
+    // 크롬은 긴 문장을 중간에 끊는 경우가 있어 문장 단위로 나눠 읽습니다
+    const parts = text.match(/[^.!?]+[.!?]*/g) || [text];
+    let i = 0;
+    const next = () => {
+      if(my!==speakToken){ resolve(); return; }
+      if(i>=parts.length){ resolve(); return; }
+      const sentence = parts[i++].trim();
+      const u = new SpeechSynthesisUtterance(sentence);
+      u.lang = "en-US"; u.rate = 0.93; if(VOICE) u.voice = VOICE;
+      // 일부 브라우저에서 끝 신호가 오지 않는 경우를 대비한 안전장치
+      let moved = false;
+      const go = () => { if(moved) return; moved = true; clearTimeout(wd); next(); };
+      const wd = setTimeout(go, 2500 + sentence.split(/\s+/).length * 600);
+      u.onend = go; u.onerror = go;
+      speechSynthesis.speak(u);
+    };
+    onStart && onStart();
+    next();
+  });
+}
+function stopSpeak(){ speakToken++; if("speechSynthesis" in window) speechSynthesis.cancel(); }
+
+/* ========================================================= 마이크·녹음·음성인식 */
+let stream=null, audioCtx=null, analyser=null, meterRAF=0;
+async function getMic(){
+  if(stream && stream.active) return stream;
+  stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  return stream;
+}
+function startMeter(el){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    const src = audioCtx.createMediaStreamSource(stream);
+    analyser = audioCtx.createAnalyser(); analyser.fftSize = 512; src.connect(analyser);
+    const data = new Uint8Array(analyser.fftSize);
+    cancelAnimationFrame(meterRAF);
+    const loop = () => {
+      analyser.getByteTimeDomainData(data);
+      let sum=0; for(const v of data){const x=(v-128)/128; sum+=x*x;}
+      const rms = Math.sqrt(sum/data.length);
+      el.style.width = Math.min(100, rms*400) + "%";
+      if(R.active) R.frames.push([performance.now(), rms]);
+      meterRAF = requestAnimationFrame(loop);
+    };
+    loop();
+  }catch(e){}
+}
+function stopMeter(){ cancelAnimationFrame(meterRAF); }
+function pickMime(){
+  if(!window.MediaRecorder) return null;
+  for(const m of ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"]) if(MediaRecorder.isTypeSupported(m)) return m;
+  return "";
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+const R = { mr:null, chunks:[], t0:0, final:"", interim:"", recognizing:false, active:false, frames:[], qEnd:null };
+
+/* ---------- 유창성 분석: 녹음 중 소리 크기를 기록해 멈춤·침묵을 계산 ---------- */
+function analyzeFrames(frames, qEnd){
+  if(frames.length < 20) return null;
+  const vals = frames.map(f=>f[1]).sort((a,b)=>a-b);
+  const pct = p => vals[Math.floor(p*(vals.length-1))];
+  const floor = pct(0.15), hi = pct(0.9);
+  const th = Math.max(0.01, floor + (hi-floor)*0.25);   // 주변 소음에 맞춰 자동으로 기준을 잡아요
+  let first=null, last=null;
+  for(const [t,v] of frames) if(v>th){ if(first===null) first=t; last=t; }
+  if(first===null) return {span:0, pauses:0, longPauses:0, maxPause:0, silencePct:100, latency:null};
+  const pauses=[]; let run=null;
+  for(const [t,v] of frames){
+    if(t<first || t>last) continue;
+    if(v<=th){ if(run===null) run=t; }
+    else if(run!==null){ const d=t-run; if(d>=250) pauses.push(d); run=null; } // 0.25초 미만은 음절 사이 끊김이라 제외
+  }
+  const span = (last-first)/1000;
+  const silent = pauses.reduce((s,d)=>s+d,0)/1000;
+  return {
+    span: Math.round(span*10)/10,
+    longPauses: pauses.filter(d=>d>=1500).length,
+    maxPause: Math.round(Math.max(0,...pauses)/100)/10,
+    silencePct: span>0 ? Math.round(100*silent/span) : 0,
+    latency: qEnd ? Math.max(0, Math.round((first-qEnd)/100)/10) : null
+  };
+}
+const wordCount = t => (String(t||"").match(/[A-Za-z][A-Za-z'’-]*/g)||[]).length;
+function fluency(a){
+  if(!a) return null;
+  const m = a.m || {};
+  const words = wordCount(a.transcript);
+  const wpm = (m.span>=5 && words) ? Math.round(words/(m.span/60)) : null;
+  const perMin = m.span>=5 ? Math.round(10*(m.longPauses||0)/(m.span/60))/10 : null;
+  return {words, wpm, longPauses:m.longPauses??null, perMin, silencePct:m.silencePct??null, maxPause:m.maxPause??null, latency:m.latency??null, span:m.span??null};
+}
+// 원더스피크 참고 기준 (공식 OPIc 기준이 아니라 연습용 눈금이에요)
+const BANDS = {
+  wpm: v => v==null?null : v<70?["느린 편","bad"] : v<100?["보통","mid"] : v<=170?["자연스러움","good"] : ["매우 빠름","mid"],
+  perMin: v => v==null?null : v<=1?["적음","good"] : v<=3?["보통","mid"] : ["많음","bad"],
+  silencePct: v => v==null?null : v<=20?["적음","good"] : v<=35?["보통","mid"] : ["많음","bad"],
+  latency: v => v==null?null : v<=3?["빠름","good"] : v<=6?["보통","mid"] : ["늦음","bad"]
+};
+
+
+/* ---------- 예상 등급 자동 추정 (AI 분석이 없을 때 쓰는 계산식) ---------- */
+const GRADES = ["NL","NM","NH","IL","IM1","IM2","IM3","IH","AL"];
+function estimateGrade(its, fl, level){
+  const ans = (its||[]).filter(x=>x.answered!==false);
+  if(!ans.length) return null;
+  const mean = a => a.reduce((s,x)=>s+x,0)/a.length;
+  const words = ans.map(x=>wordCount(x.transcript));
+  let idx;
+  if(words.some(w=>w>0)){ const aw = mean(words);   // 문항당 평균 단어 수
+    idx = aw<10?0 : aw<20?1 : aw<35?2 : aw<50?3 : aw<70?4 : aw<95?5 : aw<120?6 : aw<160?7 : 8; }
+  else { const sec = mean(ans.map(x=>x.seconds||0)); // 받아쓰기가 없으면 답변 시간으로
+    idx = sec<10?1 : sec<20?2 : sec<35?3 : sec<50?4 : sec<70?5 : sec<90?6 : sec<120?7 : 8; }
+  if(fl){ if(fl.wpm!=null){ if(fl.wpm<70) idx--; else if(fl.wpm>=120) idx++; } if(fl.perMin!=null && fl.perMin>3) idx--; }
+  const cap = level<=2 ? 4 : level<=4 ? 7 : 8;   // 자가평가 1~2단계는 IM1, 3~4단계는 IH까지
+  return GRADES[Math.max(0, Math.min(cap, idx))];
+}
+
+function startRecording(){
+  R.chunks=[]; R.final=""; R.interim=""; R.t0=Date.now(); R.active=true; R.frames=[];
+  const mime = pickMime();
+  R.mr = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined);
+  R.mr.ondataavailable = e => { if(e.data && e.data.size) R.chunks.push(e.data); };
+  R.mr.start(1000);
+  if(SR){
+    try{
+      rec = new SR(); rec.lang="en-US"; rec.continuous=true; rec.interimResults=true;
+      rec.onresult = e => {
+        let interim="";
+        for(let i=e.resultIndex;i<e.results.length;i++){
+          const r=e.results[i];
+          if(r.isFinal) R.final += r[0].transcript.trim()+" "; else interim += r[0].transcript;
+        }
+        R.interim = interim;
+      };
+      rec.onerror = () => {};
+      rec.onend = () => { if(R.active){ try{ rec.start(); }catch(e){} } };
+      rec.start();
+    }catch(e){ rec=null; }
+  }
+}
+function stopRecording(){
+  return new Promise(resolve=>{
+    R.active=false;
+    const secs = (Date.now()-R.t0)/1000;
+    const m = analyzeFrames(R.frames, R.qEnd);
+    if(rec){ try{ rec.stop(); }catch(e){} }
+    const done = () => {
+      const type = (R.mr && R.mr.mimeType) || "audio/webm";
+      const blob = new Blob(R.chunks,{type});
+      // 음성인식 마지막 결과가 들어올 시간을 조금 줍니다
+      setTimeout(()=>{
+        const transcript = (R.final + (R.interim||"")).replace(/\s+/g," ").trim();
+        resolve({blob, url:URL.createObjectURL(blob), mime:type, seconds:secs, transcript, m});
+      }, 600);
+    };
+    if(R.mr && R.mr.state!=="inactive"){ R.mr.onstop = done; R.mr.stop(); } else done();
+  });
+}
+
+
+/* ========================================================= 화면: 시작 */
+function viewIntro(){
+  app.innerHTML = `
+  <section class="card hero">
+    <div class="blob"></div><div class="blob2"></div>
+    <div style="position:relative">
+      <span class="tag">선생님이 고른 주제 · ${S.questions.length}문항</span>
+      <h1>OPIc 주제별 연습</h1>
+      <p>선생님이 배정한 주제의 기출 유형 질문만 나와요. 실제 시험처럼 질문은 <b>소리로</b> 나오고, 답변은 녹음됩니다.<br>연습이 끝나면 답변이 선생님께 자동으로 전달돼요.</p>
+      <div class="steps">
+        <div><b>STEP 1</b>정보 입력 · 마이크 확인</div>
+        <div><b>STEP 2</b>${A.l ? "연습 안내" : "Self Assessment"}</div>
+        <div><b>STEP 3</b>${S.questions.length}문항 답변</div>
+        <div><b>STEP 4</b>${CONFIG.STUDENT_VIEW==="full" ? "다시 듣기 · AI 피드백" : "예상 등급 확인"}</div>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>📌 오늘의 연습 주제</h2>
+    <div class="chk" style="margin:12px 0 4px">${A.t.map(id=>`<span class="chip on" style="cursor:default">${esc(TOPICS[id].kr)}</span>`).join("")}</div>
+    <p class="muted" style="margin:10px 0 0">질문 유형: ${A.y.map(y=>TYPE_KR[y]).join(" · ")}</p>
+    ${A.m ? `<div class="notice blue" style="white-space:pre-line"><b>선생님 메모</b><br>${esc(A.m)}</div>` : ""}
+  </section>
+  <section class="card">
+    <h2>응시자 정보</h2>
+    <p class="lead">선생님께 제출할 때 함께 전달돼요.</p>
+    <div class="row">
+      <div><label class="f">이름</label><input class="inp" id="nm" placeholder="홍길동" value="${esc(S.name||A.n||"")}"></div>
+      <div><label class="f">연락처 또는 수강 반 <span class="muted">(선택)</span></label><input class="inp" id="ct" placeholder="010-0000-0000 / 화목 7시반" value="${esc(S.contact)}"></div>
+    </div>
+    ${CONFIG.ASK_CODE ? `<label class="f">수강생 코드</label><input class="inp" id="cd" placeholder="학원에서 받은 코드" value="${esc(S.code)}">` : ""}
+    <h3>🎧 소리 · 🎙️ 마이크 확인</h3>
+    <div class="mic-test">
+      <button class="btn ghost sm" id="tts">질문 음성 들어보기</button>
+      <button class="btn ghost sm" id="mic">마이크 켜기</button>
+      <div class="meter"><i id="mt"></i></div>
+      <span id="micState" class="muted">말해 보면 막대가 움직여요</span>
+    </div>
+    <div class="notice">
+      <b>권장 환경:</b> PC 또는 노트북의 <b>Chrome 브라우저</b>, 조용한 곳, 이어폰 사용.<br>
+      답변 녹음과 동시에 음성 인식(받아쓰기)이 진행돼요. Chrome이 아니면 녹음은 되지만 받아쓰기가 안 될 수 있어요.
+      ${SR ? "" : "<br><b style='color:#c0392b'>지금 브라우저는 음성 인식을 지원하지 않아요. 녹음은 그대로 선생님께 전달되지만, 예상 등급이 바로 나오지 않을 수 있어요.</b>"}
+    </div>
+    <div class="actions"><button class="btn" id="go" disabled>마이크를 켜면 시작할 수 있어요</button></div>
+  </section>`;
+  $("#tts").onclick = () => speak("Hello! I'm Sophie, and I'll be your interviewer today. Can you hear me clearly?");
+  $("#mic").onclick = async () => {
+    try{
+      await getMic(); startMeter($("#mt"));
+      $("#micState").innerHTML = '<span class="ok">✓ 마이크 연결됨</span>';
+      $("#go").disabled = false; $("#go").textContent = "시작하기 →";
+    }catch(e){
+      let msg;
+      if(window.top !== window.self) msg = "미리보기 화면에서는 마이크를 쓸 수 없어요. GitHub Pages 주소로 접속하거나 파일을 내려받아 Chrome으로 직접 열어 주세요.";
+      else if(!window.isSecureContext) msg = "https 주소에서만 마이크가 켜져요. GitHub Pages(https://...) 주소로 접속해 주세요.";
+      else if(e.name==="NotFoundError") msg = "연결된 마이크를 찾지 못했어요. 이어폰 마이크나 노트북 마이크가 연결돼 있는지 확인해 주세요.";
+      else if(e.name==="NotReadableError") msg = "다른 프로그램(줌, 카톡 통화 등)이 마이크를 쓰고 있어요. 그 프로그램을 끄고 다시 눌러 주세요.";
+      else msg = "마이크가 차단돼 있어요. 주소창 왼쪽 아이콘 → 사이트 설정 → 마이크 '허용'으로 바꾼 뒤 새로고침해 주세요. (Mac은 시스템 설정 → 개인정보 보호 → 마이크에서 Chrome도 켜져 있어야 해요)";
+      $("#micState").innerHTML = '<span class="err">'+msg+'</span>';
+    }
+  };
+  if(stream && stream.active){ $("#mic").click(); }
+  $("#go").onclick = () => {
+    S.name = $("#nm").value.trim(); S.contact = $("#ct").value.trim();
+    if(CONFIG.ASK_CODE) S.code = $("#cd").value.trim();
+    if(!S.name){ $("#nm").focus(); $("#nm").style.borderColor="var(--red)"; return; }
+    stopMeter(); (A.l ? viewReady : viewLevel)();
+  };
+}
+
+
+/* ========================================================= 화면: 자가평가 */
+function viewLevel(){
+  app.innerHTML = `
+  <section class="card">
+    <div class="badge o">STEP 2</div>
+    <h2 style="margin-top:10px">Self Assessment</h2>
+    <p class="lead">내 영어 말하기 수준과 가장 가까운 것을 골라 주세요. AI가 답변을 분석할 때 참고해요.</p>
+    <div class="levels">
+      ${LEVELS.map((t,i)=>`<div class="lv ${S.level===i+1?"on":""}" data-l="${i+1}"><div class="n">${i+1}</div><div class="t">${t}</div></div>`).join("")}
+    </div>
+    <div class="notice blue">💡 보통 목표 등급이 <b>IM</b>이면 3~4단계, <b>IH~AL</b>이면 5~6단계를 많이 골라요.</div>
+    <div class="actions">
+      <button class="btn ghost" id="back">← 처음으로</button>
+      <button class="btn" id="next" ${S.level?"":"disabled"}>다음 →</button>
+    </div>
+  </section>`;
+  app.querySelectorAll(".lv").forEach(el=>el.onclick=()=>{
+    S.level=+el.dataset.l; app.querySelectorAll(".lv").forEach(x=>x.classList.toggle("on",x===el)); $("#next").disabled=false;
+  });
+  $("#back").onclick = viewIntro;
+  $("#next").onclick = viewReady;
+  scrollTop();
+}
+
+/* ========================================================= 화면: 시작 전 안내 */
+function viewReady(){
+  app.innerHTML = `
+  <section class="card">
+    <div class="badge o">STEP 2</div>
+    <h2 style="margin-top:10px">연습을 시작하기 전에</h2>
+    <ul class="muted" style="font-size:15px;line-height:1.9;padding-left:20px;color:var(--ink)">
+      <li>총 <b>${S.questions.length}문항</b>이에요. 제한 시간은 없으니 한 문항씩 집중해서 답해 보세요.</li>
+      <li>▶ 버튼을 누르면 질문이 영어 음성으로 나와요. ${A.h ? "잘 안 들리면 <b>[질문 글자 보기]</b>를 눌러 확인할 수 있어요." : "실제 시험처럼 <b>질문 글자는 보이지 않아요.</b>"}</li>
+      <li>질문이 끝난 뒤 ${A.r===9 ? "<b>여러 번</b>" : "<b>한 번</b>"} 다시 들을 수 있어요. 5초 안에 고르지 않으면 녹음이 자동으로 시작돼요.</li>
+      <li>답변을 마치면 <b>[다음]</b>을 눌러요. 한 문항에 1~2분 정도 답하는 걸 권장해요.</li>
+    </ul>
+    <div class="actions">
+      <button class="btn ghost" id="back">← 이전</button>
+      <button class="btn orange" id="start">인터뷰 시작</button>
+    </div>
+  </section>`;
+  $("#back").onclick = A.l ? viewIntro : viewLevel;
+  $("#start").onclick = async () => {
+    try{ await getMic(); }catch(e){ alertModal("마이크 권한이 필요해요","주소창 왼쪽 자물쇠 아이콘에서 마이크를 허용한 뒤 다시 눌러 주세요."); return; }
+    S.idx=0; S.answers=[]; S.finished=false; S.feedback=null; S.startAt=Date.now();
+    viewQuestion();
+  };
+  scrollTop();
+}
+
+/* ========================================================= 화면: 문항 */
+const AVATAR = `
+<svg viewBox="0 0 200 200" aria-hidden="true">
+  <circle cx="100" cy="100" r="96" fill="#dbe9fd"/>
+  <path d="M40 190c6-38 30-56 60-56s54 18 60 56z" fill="#0c70f2"/>
+  <path d="M86 130h28v14a14 14 0 0 1-28 0z" fill="#f6c9a8"/>
+  <path d="M56 92c0-34 20-54 44-54s44 20 44 54c0 22-6 40-10 48H66c-4-8-10-26-10-48z" fill="#3a2a22"/>
+  <ellipse cx="100" cy="96" rx="34" ry="40" fill="#f9d6bb"/>
+  <path d="M66 82c10-22 34-30 56-20 8 4 12 10 12 18-18-2-36-10-48-20-4 10-12 18-20 22z" fill="#3a2a22"/>
+  <circle cx="87" cy="96" r="4" fill="#2b2b2b"/><circle cx="113" cy="96" r="4" fill="#2b2b2b"/>
+  <path d="M80 86q7-4 14 0M106 86q7-4 14 0" stroke="#3a2a22" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse class="mouth" cx="100" cy="117" rx="9" ry="4.5" fill="#d9605a" style="transform-origin:100px 117px"/>
+  <circle cx="80" cy="108" r="5" fill="#ffae6a" opacity=".45"/><circle cx="120" cy="108" r="5" fill="#ffae6a" opacity=".45"/>
+</svg>`;
+function viewQuestion(){
+  const n = S.idx, total = S.questions.length, Q = S.questions[n];
+  app.innerHTML = `
+  <div class="progress">${Array.from({length:total},(_,i)=>`<i class="${i<n?"done":i===n?"cur":""}"></i>`).join("")}</div>
+  <section class="card">
+    <div class="exam">
+      <div class="avatar" id="av">${AVATAR}<div><div class="nm">Sophie</div><div class="st" id="avst">대기 중</div></div></div>
+      <div class="qbox">
+        <div class="qn">Question ${n+1} of ${total}</div>
+        <div class="hd" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="badge o">${esc(Q.kr)}</span><span class="badge">${TYPE_KR[Q.type]||""}</span></div>
+        <h2 id="qh">▶ 버튼을 눌러 질문을 들어 보세요</h2>
+        <button class="big-play" id="play" aria-label="질문 듣기"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="replay-bar" id="rb">
+          <button class="btn ghost sm" id="replay">🔁 다시 듣기${A.r===9?"":" (1회)"}</button>
+          <button class="btn sm" id="now">바로 답변 시작</button>
+          <span class="count" id="cd5"></span>
+        </div>
+        ${A.h ? `<button class="btn ghost sm hidden" id="peekBtn" style="margin-top:10px">👀 질문 글자 보기</button><div class="qtext-peek" id="peek">${esc(Q.text)}</div>` : ""}
+        <div class="rec-panel" id="rp">
+          <div class="top"><span class="dot"></span> 녹음 중 <span class="el" id="el">00:00</span></div>
+          <div class="meter"><i id="mt"></i></div>
+          <div class="actions" style="margin-top:14px">${n>0 && n<total-1 ? `<button class="btn ghost" id="stopHere">여기까지 하고 마치기</button>` : ""}<button class="btn" id="next">${n===total-1?"마치기 ✓":"다음 ▶"}</button></div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+  let replayed=false, cdInt=0, elInt=0, recStarted=false;
+  R.qEnd = null;
+  const av=$("#av"), avst=$("#avst");
+  const setSpeaking = on => { av.classList.toggle("speaking",on); avst.textContent = on ? "질문하는 중…" : (recStarted?"듣고 있어요":"대기 중"); };
+  const beginRecord = () => {
+    if(recStarted) return; recStarted=true;
+    clearInterval(cdInt); stopSpeak(); setSpeaking(false);
+    $("#rb").style.display="none"; $("#rp").style.display="block";
+    $("#qh").textContent = "답변해 주세요";
+    startRecording(); startMeter($("#mt"));
+    elInt = setInterval(()=>{ $("#el").textContent = fmt((Date.now()-R.t0)/1000); },250);
+    avst.textContent = "듣고 있어요";
+  };
+  const replayWindow = () => {
+    $("#rb").style.display="flex";
+    $("#replay").style.display = (replayed && A.r!==9) ? "none" : "";
+    let left=5; $("#cd5").textContent = `${left}초 후 녹음 시작`;
+    clearInterval(cdInt);
+    cdInt = setInterval(()=>{ left--; $("#cd5").textContent = `${left}초 후 녹음 시작`; if(left<=0) beginRecord(); },1000);
+  };
+  const play = async () => {
+    $("#play").disabled = true; $("#qh").textContent = "질문을 잘 들어 보세요";
+    $("#rb").style.display="none"; clearInterval(cdInt);
+    setSpeaking(true);
+    await speak(Q.text);
+    if(recStarted) return;
+    R.qEnd = performance.now();   // 질문이 끝난 시점 → 첫마디까지 걸린 시간 계산용
+    setSpeaking(false);
+    $("#qh").textContent = "준비되면 답변을 시작하세요";
+    if($("#peekBtn")) $("#peekBtn").classList.remove("hidden");
+    replayWindow();
+  };
+  $("#play").onclick = play;
+  $("#replay").onclick = () => { replayed=true; play(); };
+  $("#now").onclick = beginRecord;
+  if($("#peekBtn")) $("#peekBtn").onclick = () => { $("#peek").style.display="block"; $("#peekBtn").classList.add("hidden"); };
+  if($("#stopHere")) $("#stopHere").onclick = async () => {
+    $("#stopHere").disabled = true; clearInterval(elInt); stopMeter();
+    S.answers[n] = await stopRecording();
+    finishExam(false);
+  };
+  $("#next").onclick = async () => {
+    $("#next").disabled = true; $("#next").innerHTML = '<span class="spin"></span>저장 중';
+    clearInterval(elInt); stopMeter();
+    const a = await stopRecording();
+    S.answers[n] = a;
+    if(S.finished) return;
+    if(n===0 && SR && a.seconds>8 && !a.transcript && !S.warnedSR){
+      S.warnedSR = true;
+      alertModal("받아쓰기가 되지 않고 있어요", "녹음은 잘 되고 있지만 음성 인식(받아쓰기)이 작동하지 않아요. 받아쓰기가 있어야 AI가 문장 교정을 해 줄 수 있어요.<br><br>• <b>Chrome</b> 브라우저인지 확인해 주세요<br>• 주소창 왼쪽 아이콘 → 마이크 <b>허용</b>인지 확인해 주세요<br>• 인터넷 연결을 확인해 주세요<br><br>그대로 계속 진행해도 답변은 선생님께 전달돼요.");
+    }
+    S.idx++;
+    if(S.idx>=total) finishExam(false);
+    else viewQuestion();
+  };
+  scrollTop();
+}
+
+
+/* ========================================================= 시험 종료 → 결과 */
+function finishExam(timeout){
+  if(S.finished) return;
+  S.finished = true; S.endAt = Date.now();
+  stopSpeak(); stopMeter();
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  if(CONFIG.SCRIPT_URL && CONFIG.STUDENT_VIEW==="grade_only") viewProcessing(timeout);
+  else {
+    viewResult();
+  }
+}
+
+/* ========================================================= 학생용: 자동 분석·제출 → 예상 등급만 */
+async function viewProcessing(timeout){
+  const n = S.answers.filter(Boolean).length;
+  app.innerHTML = `
+  <section class="card" style="text-align:center;padding:48px 28px">
+    <div class="badge">연습 완료</div>
+    <h2 style="margin-top:14px">${esc(S.name)}님, 수고했어요! 👏</h2>
+    <p class="lead">답변을 정리하고 있어요. 창을 닫지 말고 잠시만 기다려 주세요.</p>
+    <div style="max-width:420px;margin:0 auto;text-align:left">
+      <div class="bar"><i id="pBar"></i></div>
+      <p class="muted" id="pMsg" style="text-align:center">준비 중…</p>
+    </div>
+  </section>`;
+  const step = (msg,pct) => { $("#pMsg").textContent = msg; $("#pBar").style.width = pct+"%"; };
+  scrollTop();
+  if(!n){ viewGradeOnly(null, "답변한 문항이 없어요."); return; }
+  // 1) AI 분석 (받아쓰기가 있을 때만)
+  let note = "";
+  const its = items();
+  if(its.some(x=>x.transcript.trim())){
+    step("AI가 답변을 분석하고 있어요… (30초~1분)", 8);
+    try{ const j = await api({action:"feedback", level:S.level, items:its}); S.feedback = j.feedback; }
+    catch(e){ S.feedback = null; S.aiError = String(e.message||e); note = "예상 등급은 상세 성적표와 함께 카톡으로 알려드릴게요."; }
+  } else {
+    S.aiError = "받아쓰기(음성 인식) 결과가 없어 AI 분석을 하지 않았어요.";
+    note = "예상 등급은 상세 성적표와 함께 카톡으로 알려드릴게요.";
+  }
+  // AI 분석이 안 되면 답변 길이·말하기 흐름으로 추정한 등급을 보여 줘요
+  if(!S.feedback) S.estGrade = estimateGrade(items(), fluencySummary(), S.level);
+  // 2) 선생님께 제출
+  try{
+    await doSubmit((msg,pct)=>step(msg, 30 + pct*0.7));
+    S.submitted = true;
+    viewGradeOnly(S.feedback, note);
+  }catch(e){
+    S.submitted = false;
+    viewGradeOnly(S.feedback, note, e.message);
+  }
+}
+function viewGradeOnly(fb, note, submitError){
+  const grade = (fb && fb.estimated_grade) || S.estGrade;
+  if(!fb && S.estGrade) note = "";
+  app.innerHTML = `
+  <section class="card grade-card" style="text-align:center;padding:44px 28px">
+    <div class="muted" style="color:#9fb0c8">AI 예상 등급</div>
+    <div class="grade" style="font-size:${grade?"84px":"40px"};margin:12px 0">${grade?esc(grade):"확인 중"}</div>
+    <p style="color:#dbe4f0;line-height:1.7;margin:0 auto;max-width:520px">
+      ${grade?(fb?"답변 내용과 말하기 흐름을 바탕으로 한 <b>참고용 예상 등급</b>이에요.":"답변 길이와 말하기 흐름으로 계산한 <b>참고용 예상 등급</b>이에요."):esc(note||"")}
+    </p>
+  </section>
+  <section class="card">
+    ${submitError ? `
+      <h2>⚠️ 답변을 선생님께 보내지 못했어요</h2>
+      <p class="lead">${esc(submitError)}</p>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="btn" id="retry">다시 보내기</button>
+        <button class="btn ghost" id="zipBtn">⬇ 녹음 파일 내려받기 (ZIP)</button>
+      </div>
+      <p class="muted">다시 보내기가 계속 안 되면 ZIP 파일을 내려받아 카톡으로 선생님께 보내 주세요.</p>` : `
+      <h2>📮 답변이 선생님께 전달됐어요</h2>
+      <p class="lead" style="margin-bottom:8px">문항별 교정과 다음에 연습할 방법을 담은 <b>상세 성적표는 카톡으로 보내드릴게요.</b></p>
+      ${grade && note ? `<p class="muted">${esc(note)}</p>`:""}
+      <p class="muted">답변 ${S.answers.filter(Boolean).length}/${S.questions.length}문항 · 연습 시간 ${fmt((S.endAt-S.startAt)/1000)}</p>`}
+    <div class="actions"><button class="btn ghost" id="again">같은 주제로 다시 연습 (새 질문)</button></div>
+  </section>`;
+  $("#again").onclick = () => location.reload();
+  if(submitError){
+    $("#zipBtn").onclick = downloadZip;
+    $("#retry").onclick = async () => {
+      $("#retry").disabled = true; $("#retry").innerHTML = '<span class="spin"></span>보내는 중…';
+      try{ await doSubmit(()=>{}); S.submitted = true; viewGradeOnly(fb, note); }
+      catch(e){ $("#retry").disabled = false; $("#retry").textContent = "다시 보내기"; alertModal("아직 보내지 못했어요", esc(e.message)); }
+    };
+  }
+  scrollTop();
+}
+
+function items(){
+  return S.questions.map((Q,i)=>{
+    const a = S.answers[i], f = fluency(a) || {};
+    return {n:i+1, type:TYPE_KR[Q.type]||Q.type, topic:Q.kr, q:Q.text,
+      transcript:(a?.transcript)||"", seconds:Math.round(a?.seconds||0), answered:!!a,
+      wpm:f.wpm??null, longPauses:f.longPauses??null, silencePct:f.silencePct??null, latency:f.latency??null, maxPause:f.maxPause??null};
+  }).filter(x=>x.answered);
+}
+function fluencySummary(){
+  const fs = S.answers.filter(Boolean).map(fluency);
+  const avg = k => { const v = fs.map(f=>f[k]).filter(x=>x!=null); return v.length ? Math.round(10*v.reduce((s,x)=>s+x,0)/v.length)/10 : null; };
+  return {wpm: avg("wpm")==null?null:Math.round(avg("wpm")), perMin: avg("perMin"), silencePct: avg("silencePct")==null?null:Math.round(avg("silencePct")),
+          latency: avg("latency"), longPauses: fs.reduce((s,f)=>s+(f.longPauses||0),0)};
+}
+function chip(label, val, unit, band){
+  const b = band ? band : null;
+  const cls = b ? b[1] : "";
+  return `<span class="fl ${cls}"><b>${label}</b> ${val==null?"-":val+unit}${b?` · ${b[0]}`:""}</span>`;
+}
+function fluencyChips(a){
+  const f = fluency(a); if(!f) return "";
+  return chip("말 속도", f.wpm, " WPM", BANDS.wpm(f.wpm)) +
+         chip("긴 멈춤", f.longPauses, "회", BANDS.perMin(f.perMin)) +
+         chip("침묵", f.silencePct, "%", BANDS.silencePct(f.silencePct)) +
+         chip("첫마디", f.latency, "초", BANDS.latency(f.latency));
+}
+
+function viewResult(){
+  const answered = S.answers.filter(Boolean);
+  const totalSec = answered.reduce((s,a)=>s+a.seconds,0);
+  app.innerHTML = `
+  <section class="card">
+    <div class="badge">연습 완료</div>
+    <h2 style="margin-top:10px">${esc(S.name)}님, 수고했어요! 👏</h2>
+    <p class="lead" style="margin:0">답변을 다시 들어 보고, 받아쓰기가 틀린 부분이 있으면 고친 뒤 AI 피드백을 받아 보세요.</p>
+    <div class="sum">
+      <div><b>답변 문항</b><span>${answered.length} / ${S.questions.length}</span></div>
+      <div><b>총 답변 시간</b><span>${fmt(totalSec)}</span></div>
+      <div><b>문항당 평균</b><span>${fmt(answered.length? totalSec/answered.length : 0)}</span></div>
+      <div><b>연습 주제</b><span style="font-size:14px">${A.t.map(id=>esc(TOPICS[id].kr)).join(", ")}</span></div>
+    </div>
+    <div class="actions" style="justify-content:flex-start">
+      <button class="btn orange" id="aiBtn">✨ AI 피드백 받기</button>
+      <button class="btn" id="subBtn">📮 선생님께 제출</button>
+      <button class="btn ghost" id="zipBtn">⬇ 전체 다운로드 (ZIP)</button>
+    </div>
+  </section>
+  <section class="card" id="fluCard"></section>
+  <div id="fbTop"></div>
+  <section id="list"></section>
+  <div class="actions"><button class="btn ghost" id="again">같은 주제로 다시 연습 (새 질문)</button></div>`;
+  renderList();
+  renderFluency();
+  $("#aiBtn").onclick = getFeedback;
+  $("#subBtn").onclick = submitToTeacher;
+  $("#zipBtn").onclick = downloadZip;
+  $("#again").onclick = () => { if(confirmReset()) location.reload(); };
+  if(S.feedback) renderFeedback();
+  scrollTop();
+}
+function confirmReset(){ return true; }
+
+function renderFluency(){
+  const s = fluencySummary();
+  const box = (label, val, unit, band, hint) => {
+    const b = band || ["",""];
+    return `<div class="${b[1]}"><small>${label}</small><strong>${val==null?"-":val+unit}</strong><em>${b[0]}</em><div class="muted" style="font-size:12px;margin-top:4px">${hint}</div></div>`;
+  };
+  $("#fluCard").innerHTML = `
+    <h2>🎙️ 유창성 지표</h2>
+    <p class="muted" style="margin:0">녹음 소리와 받아쓰기로 자동 계산한 값이에요. 발음이 정확한지는 판단하지 않고, <b>얼마나 막힘없이 말했는지</b>를 보여 줘요.</p>
+    <div class="flu">
+      ${box("평균 말 속도", s.wpm, " WPM", BANDS.wpm(s.wpm), "1분에 말한 단어 수 · 100 이상이면 자연스러운 편")}
+      ${box("긴 멈춤 (1.5초↑)", s.longPauses, "회", BANDS.perMin(s.perMin), `1분에 평균 ${s.perMin??"-"}회 · 1회 이하가 좋아요`)}
+      ${box("답변 중 침묵 비율", s.silencePct, "%", BANDS.silencePct(s.silencePct), "말하는 동안 조용했던 시간 · 20% 이하가 좋아요")}
+      ${box("첫마디까지", s.latency, "초", BANDS.latency(s.latency), "질문이 끝나고 말을 시작하기까지 · 3초 이내가 좋아요")}
+    </div>
+    <p class="muted" style="font-size:12px;margin:12px 0 0">※ 기준은 연습용 참고 눈금이에요(공식 OPIc 기준 아님). 받아쓰기를 고치면 말 속도가 다시 계산돼요. 주변 소음이 크면 멈춤이 적게 잡힐 수 있어요.</p>`;
+}
+
+function renderList(){
+  $("#list").innerHTML = S.questions.map((Q,i)=>{
+    const a = S.answers[i];
+    return `<div class="ans" id="ans${i}">
+      <div class="hd"><b>Q${i+1}</b><span class="badge">${TYPE_KR[Q.type]}</span>${Q.kr?`<span class="badge o">${Q.kr}</span>`:""}
+        ${a?`<span class="muted" style="margin-left:auto">${fmt(a.seconds)}</span>`:`<span class="muted" style="margin-left:auto">미응답</span>`}</div>
+      <div class="q">${esc(Q.text)} <button class="btn ghost sm" data-say="${i}" style="padding:4px 10px">🔊</button></div>
+      ${a?`<audio controls src="${a.url}"></audio>
+      <div class="fls" id="fl${i}">${fluencyChips(a)}</div>
+      <label class="muted">받아쓰기 (음성 인식이라 틀릴 수 있어요 — 직접 고쳐도 돼요)</label>
+      <textarea data-tr="${i}" placeholder="${SR?"인식된 내용이 없어요. 들은 대로 직접 입력해 주세요.":"이 브라우저는 받아쓰기를 지원하지 않아요. 내 답변을 직접 입력해 주세요."}">${esc(a.transcript)}</textarea>`:""}
+      <div class="fb" id="fb${i}"></div>
+    </div>`;
+  }).join("");
+  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(S.questions[+b.dataset.say].text));
+  app.querySelectorAll("[data-tr]").forEach(t=>t.oninput=()=>{
+    const i = +t.dataset.tr; S.answers[i].transcript = t.value;
+    $("#fl"+i).innerHTML = fluencyChips(S.answers[i]); renderFluency();
+  });
+}
+
+/* ========================================================= AI 피드백 */
+function buildPrompt(level, its){
+  return `당신은 ACTFL OPIc 공인 평가 기준을 잘 아는 영어 말하기 평가자이자, 인지언어학 기반으로 "왜 그렇게 말하는지"를 설명해 주는 원더스피크(WonderSpeak) 선생님입니다.
+아래는 한국인 성인 학습자가 OPIc 주제별 연습에서 한 답변을 음성 인식으로 받아쓴 것입니다. 받아쓰기 오류가 있을 수 있으니 명백한 인식 오류는 감점하지 말고, 발음은 평가할 수 없다는 점을 감안하세요.
+
+자가평가 단계: ${level}단계 (1~6)
+
+${its.map(it=>`[Q${it.n}] (${it.type}${it.topic?` · ${it.topic}`:""}) 답변 시간 ${it.seconds}초
+유창성 지표: 말 속도 ${it.wpm??"-"} WPM / 1.5초 이상 멈춤 ${it.longPauses??"-"}회 (가장 긴 멈춤 ${it.maxPause??"-"}초) / 침묵 비율 ${it.silencePct??"-"}% / 첫마디까지 ${it.latency??"-"}초
+질문: ${it.q}
+답변: ${it.transcript || "(받아쓰기 없음)"}`).join("\n\n")}
+
+평가 기준: 과제 수행(질문에 맞는 답, 묘사·서술·비교·문제 해결), 문장 구성(단문→복문→문단), 시제 정확성과 일관성, 어휘 다양성, 답변 길이와 구체성, 담화 연결(접속사·전환 표현), 유창성(위 지표 — 원어민 대화 속도는 대략 120~160 WPM, 잦은 긴 멈춤과 높은 침묵 비율은 문장을 머릿속으로 만들며 말한다는 신호).
+
+다음 JSON 형식으로만 답하세요. JSON 바깥에 다른 글을 쓰지 마세요. 설명은 모두 한국어로, 교정 문장과 추천 표현은 영어로 씁니다.
+{
+  "estimated_grade": "NL|NM|NH|IL|IM1|IM2|IM3|IH|AL 중 하나",
+  "grade_reason": "이 등급으로 본 이유 2~3문장",
+  "strengths": ["강점 2~3개"],
+  "weaknesses": ["약점 2~3개"],
+  "tense_check": "시제 사용 점검 2~3문장 (과거 경험 문항에서 과거 시제를 유지했는지 등)",
+  "fluency_comment": "유창성 지표 해석 2~3문장 (어떤 문항 유형에서 멈춤이 늘었는지, 받아쓰기에 보이는 반복·자기 수정 등)",
+  "next_steps": ["다음 등급으로 가기 위한 구체적인 연습 3개"],
+  "per_question": [
+    {"n": 1, "comment": "한두 문장 코멘트", "corrections": [{"before": "틀린 부분", "after": "고친 문장", "why": "짧은 이유"}], "better_expression": "이 답변에 넣으면 좋을 자연스러운 영어 한두 문장"}
+  ]
+}
+per_question에는 답변한 모든 문항을 넣고, corrections는 문항당 최대 2개까지만 쓰세요.`;
+}
+async function api(body){
+  const res = await fetch(CONFIG.SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({...body, code:S.code})});
+  const j = await res.json();
+  if(!j.ok) throw new Error(j.error||"서버 오류");
+  return j;
+}
+async function getFeedback(){
+  const its = items();
+  if(!its.length){ alertModal("답변이 없어요","답변한 문항이 있어야 피드백을 받을 수 있어요."); return; }
+  if(its.every(x=>!x.transcript.trim())){ alertModal("받아쓰기가 비어 있어요","각 문항 아래 칸에 내 답변을 입력한 뒤 다시 눌러 주세요."); return; }
+  if(!CONFIG.SCRIPT_URL){ promptModal(buildPrompt(S.level, its)); return; }
+  const b = $("#aiBtn"); b.disabled=true; b.innerHTML='<span class="spin"></span>AI가 답변을 읽는 중… (30초~1분)';
+  try{
+    const j = await api({action:"feedback", level:S.level, items:its});
+    S.feedback = j.feedback; renderFeedback();
+    b.innerHTML = "✨ 피드백 다시 받기";
+  }catch(e){
+    alertModal("AI 피드백을 받지 못했어요", esc(e.message)+"<br><br>대신 프롬프트를 복사해서 Claude에 붙여 넣을 수 있어요.");
+    b.innerHTML = "✨ AI 피드백 받기";
+  }finally{ b.disabled=false; }
+}
+function renderFeedback(){
+  const f = S.feedback; if(!f) return;
+  const li = a => (a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#fbTop").innerHTML = `
+  <section class="card grade-card">
+    <div class="fb-grid">
+      <div>
+        <div class="muted" style="color:#9fb0c8">AI 예상 등급</div>
+        <div class="grade">${esc(f.estimated_grade||"-")}</div>
+        <p style="color:#dbe4f0;line-height:1.65;font-size:14px">${esc(f.grade_reason||"")}</p>
+        <p style="color:#8fa1ba;font-size:12px">※ 받아쓰기 기반 추정이라 발음·억양은 반영되지 않았어요. 실제 등급과 다를 수 있어요.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">👍 강점</h3><ul>${li(f.strengths)}</ul>
+        <h3>🔧 보완할 점</h3><ul>${li(f.weaknesses)}</ul>
+      </div>
+    </div>
+    <h3>⏱ 시제 점검</h3><p style="color:#dbe4f0;line-height:1.65;font-size:14px;margin:0">${esc(f.tense_check||"")}</p>
+    ${f.fluency_comment?`<h3>🎙️ 유창성</h3><p style="color:#dbe4f0;line-height:1.65;font-size:14px;margin:0">${esc(f.fluency_comment)}</p>`:""}
+    <h3>🚀 다음 단계</h3><ul>${li(f.next_steps)}</ul>
+  </section>`;
+  (f.per_question||[]).forEach(p=>{
+    const box = $("#fb"+(p.n-1)); if(!box) return;
+    box.style.display="block";
+    box.innerHTML = `<b>💬 피드백</b><div>${esc(p.comment||"")}</div>
+      ${(p.corrections||[]).length?`<ul class="corr">${p.corrections.map(c=>`<li><del>${esc(c.before)}</del> → <ins>${esc(c.after)}</ins><br><span class="muted">${esc(c.why)}</span></li>`).join("")}</ul>`:""}
+      ${p.better_expression?`<div style="margin-top:8px"><b>✍ 이렇게 말해 보세요</b><br><i>${esc(p.better_expression)}</i></div>`:""}`;
+  });
+  $("#fbTop").scrollIntoView({behavior:"smooth"});
+}
+
+/* ========================================================= 제출 */
+function blobToBase64(blob){
+  return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]); r.onerror=rej; r.readAsDataURL(blob); });
+}
+const extOf = mime => mime.includes("mp4") ? "m4a" : mime.includes("ogg") ? "ogg" : "webm";
+function meta(){
+  // 선생님 페이지(teacher.html)에서 모의고사와 구분되도록 연락처 앞에 [주제연습]을 붙이고, 설문 자리에 연습 주제를 넣어요
+  const topics = A.t.map(id=>TOPICS[id].kr);
+  return {name:S.name, contact:"[주제연습] "+(S.contact||""), level:S.level, adjust:0,
+    mode:"topic_practice", total:S.questions.length, assign:A,
+    survey:{job:null, hasJob:null, student:null, classes:null, living:null, picks:["[주제연습]", ...topics]},
+    aiError:S.aiError||null, estGrade:S.estGrade||null,
+    startedAt:new Date(S.startAt).toISOString(), durationSec:Math.round((S.endAt-S.startAt)/1000), fluency:fluencySummary()};
+}
+// 제출: 폴더 만들기 → 녹음 업로드(실패 시 1회 재시도) → 마무리. 중간에 실패해도 다시 부르면 이어서 올려요.
+async function doSubmit(step){
+  const answered = S.answers.map((a,i)=>a?{a,i}:null).filter(Boolean);
+  S.sub = S.sub || {folderId:null, done:new Set()};
+  if(!S.sub.folderId){
+    step("제출 폴더 만드는 중…", 3);
+    const st = await api({action:"start", meta:meta()});
+    S.sub.folderId = st.folderId;
+  }
+  for(let k=0;k<answered.length;k++){
+    const {a,i} = answered[k];
+    if(S.sub.done.has(i)) continue;
+    step(`녹음 파일 보내는 중… (${k+1}/${answered.length})`, 5 + 85*(k/answered.length));
+    const body = {action:"audio", folderId:S.sub.folderId, name:`Q${String(i+1).padStart(2,"0")}.${extOf(a.mime)}`, mime:a.mime.split(";")[0], data:await blobToBase64(a.blob)};
+    try{ await api(body); } catch(e){ await new Promise(r=>setTimeout(r,1500)); await api(body); }
+    S.sub.done.add(i);
+  }
+  step("리포트 정리하는 중…", 95);
+  await api({action:"finish", folderId:S.sub.folderId, meta:meta(), items:items(), feedback:S.feedback||null});
+  step("완료!", 100);
+  return answered.length;
+}
+async function submitToTeacher(){
+  if(!CONFIG.SCRIPT_URL){
+    alertModal("제출 서버가 아직 연결되지 않았어요", "대신 <b>전체 다운로드 (ZIP)</b>을 눌러 파일을 저장한 뒤, 카카오톡 등으로 선생님께 보내 주세요.");
+    return;
+  }
+  openModal(`<h2>선생님께 제출하는 중</h2><p class="muted" id="subMsg">준비 중…</p><div class="bar"><i id="subBar"></i></div><p class="muted">창을 닫지 말고 잠시만 기다려 주세요.</p>`);
+  const step = (msg, pct) => { $("#subMsg").textContent = msg; $("#subBar").style.width = pct+"%"; };
+  try{
+    const n = await doSubmit(step);
+    openModal(`<h2>✅ 제출 완료</h2><p class="lead">녹음 ${n}개와 받아쓰기${S.feedback?", AI 피드백":""}이 선생님께 전달됐어요. 수고했어요!</p><div class="actions"><button class="btn" onclick="closeModal()">확인</button></div>`);
+    $("#subBtn").textContent = "✅ 제출 완료"; $("#subBtn").disabled = true;
+  }catch(e){
+    openModal(`<h2>제출하지 못했어요</h2><p class="lead">${esc(e.message)}</p><p class="muted">인터넷 연결을 확인하고 다시 시도하거나, ZIP으로 내려받아 선생님께 보내 주세요.</p><div class="actions"><button class="btn ghost" onclick="closeModal()">닫기</button></div>`);
+  }
+}
+
+/* ========================================================= ZIP 다운로드 */
+function reportText(){
+  const m = meta(), f = S.feedback;
+  let t = `${CONFIG.ACADEMY} OPIc 주제별 연습 결과\n이름: ${m.name}\n연락처/반: ${S.contact||"-"}\n연습일: ${new Date(S.startAt).toLocaleString("ko-KR")}\n자가평가: ${m.level||"-"}단계\n연습 주제: ${A.t.map(id=>TOPICS[id].kr).join(", ")}\n질문 유형: ${A.y.map(y=>TYPE_KR[y]).join(", ")}\n\n`;
+  const fs = fluencySummary();
+  t += `[유창성 지표] 평균 말 속도 ${fs.wpm??"-"} WPM · 긴 멈춤 ${fs.longPauses}회(분당 ${fs.perMin??"-"}회) · 침묵 ${fs.silencePct??"-"}% · 첫마디 ${fs.latency??"-"}초\n\n`;
+  if(f) t += `[AI 예상 등급] ${f.estimated_grade}\n${f.grade_reason}\n\n강점: ${(f.strengths||[]).join(" / ")}\n보완: ${(f.weaknesses||[]).join(" / ")}\n시제: ${f.tense_check}\n${f.fluency_comment?`유창성: ${f.fluency_comment}\n`:""}다음 단계: ${(f.next_steps||[]).join(" / ")}\n\n`;
+  items().forEach(it=>{
+    t += `----------------------------------------\nQ${it.n} (${it.type}${it.topic?" · "+it.topic:""}) ${fmt(it.seconds)}\n지표: ${it.wpm??"-"} WPM · 긴 멈춤 ${it.longPauses??"-"}회 · 침묵 ${it.silencePct??"-"}% · 첫마디 ${it.latency??"-"}초\n질문: ${it.q}\n답변: ${it.transcript||"(없음)"}\n`;
+    const p = f && (f.per_question||[]).find(x=>x.n===it.n);
+    if(p){ t += `피드백: ${p.comment}\n`; (p.corrections||[]).forEach(c=>t+=`  - ${c.before} → ${c.after} (${c.why})\n`); if(p.better_expression) t+=`추천 표현: ${p.better_expression}\n`; }
+    t += "\n";
+  });
+  return t;
+}
+async function downloadZip(){
+  if(!window.JSZip){ alertModal("다운로드 준비 실패","인터넷 연결을 확인한 뒤 새로고침 없이 다시 눌러 주세요."); return; }
+  const b = $("#zipBtn"); b.disabled=true; b.innerHTML='<span class="spin" style="border-color:#ccc;border-top-color:#333"></span>압축 중…';
+  const zip = new JSZip();
+  S.answers.forEach((a,i)=>{ if(a) zip.file(`Q${String(i+1).padStart(2,"0")}.${extOf(a.mime)}`, a.blob); });
+  zip.file("결과_리포트.txt", reportText());
+  const blob = await zip.generateAsync({type:"blob"});
+  const url = URL.createObjectURL(blob);
+  const d = new Date(S.startAt);
+  const a = document.createElement("a");
+  a.href = url; a.download = `OPIc주제연습_${S.name}_${d.getMonth()+1}월${d.getDate()}일.zip`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 30000);
+  b.disabled=false; b.innerHTML="⬇ 전체 다운로드 (ZIP)";
+}
+
+/* ========================================================= 모달 */
+function openModal(html){ $("#modal").innerHTML = html; $("#modalBg").style.display="flex"; }
+function closeModal(){ $("#modalBg").style.display="none"; }
+function alertModal(title, body){ openModal(`<h2>${title}</h2><p class="lead">${body}</p><div class="actions"><button class="btn" onclick="closeModal()">확인</button></div>`); }
+function promptModal(text){
+  openModal(`<h2>AI 피드백 프롬프트</h2>
+    <p class="lead">아래 내용을 복사해서 Claude(claude.ai)에 붙여 넣으면 같은 형식의 피드백을 받을 수 있어요.</p>
+    <textarea id="pt" readonly>${esc(text)}</textarea>
+    <div class="actions"><button class="btn ghost" onclick="closeModal()">닫기</button><button class="btn" id="cp">복사하기</button></div>`);
+  $("#cp").onclick = async () => {
+    try{ await navigator.clipboard.writeText(text); $("#cp").textContent="✓ 복사됨"; }
+    catch(e){ $("#pt").select(); document.execCommand("copy"); $("#cp").textContent="✓ 복사됨"; }
+  };
+}
+
+/* ========================================================= 시작 */
+if(!navigator.mediaDevices || !window.MediaRecorder){
+  app.innerHTML = `<section class="card"><h2>이 브라우저에서는 녹음을 할 수 없어요</h2><p class="lead">PC나 노트북의 Chrome 최신 버전으로 접속해 주세요.</p></section>`;
+} else if(!A){
+  app.innerHTML = `<section class="card" style="text-align:center;padding:48px 28px"><h2>선생님께 받은 연습 링크로 들어와 주세요</h2>
+    <p class="lead" style="margin-top:10px">이 연습실은 선생님이 주제를 정해 주는 방식이에요.<br>카톡으로 받은 링크를 눌러 다시 접속해 주세요.</p>
+    <p class="muted">실전 모의고사를 보려면 → <a href="./">OPIc 모의고사</a></p></section>`;
+} else {
+  S.questions = buildAssigned(A);
+  viewIntro();
+}
+window.addEventListener("beforeunload", e => { if(S.startAt && !S.finished){ e.preventDefault(); e.returnValue=""; } });
+</script>
+</body>
+</html>
